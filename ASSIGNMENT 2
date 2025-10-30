@@ -1,0 +1,17 @@
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+import joblib
+
+# Load dataset
+df = pd.read_csv('accident_data.csv')
+
+# Define features and target
+X = df[['vehicle_speed', 'weather', 'road_type', 'time_of_day', 'driver_age', 'alcohol_involved', 'num_vehicles', 'seatbelt_used']]
+y = df['accident_severity']
+
+# Train model
+model = LinearRegression()
+model.fit(X, y)
+
+# Save model
+joblib.dump(model, 'accident_severity_model.pkl')
